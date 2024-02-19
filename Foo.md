@@ -1,0 +1,1 @@
+Foo page is cool

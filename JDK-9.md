@@ -4,8 +4,8 @@ Java 9 introduced several key features aimed at enhancing developer productivity
 
 ## Documentation
 
-[OpenJDK](https://openjdk.org/projects/jdk9/)\
-[JavaDoc](https://docs.oracle.com/javase%2F9%2Fdocs%2Fapi%2F%2F/index.html?overview-summary.html)
+- [OpenJDK](https://openjdk.org/projects/jdk9/)
+- [JavaDoc](https://docs.oracle.com/javase%2F9%2Fdocs%2Fapi%2F%2F/index.html?overview-summary.html)
 
 ## Features
 

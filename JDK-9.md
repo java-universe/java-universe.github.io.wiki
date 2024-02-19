@@ -1,5 +1,3 @@
-# JDK 9
-
 Java 9 introduced several key features aimed at enhancing developer productivity, performance, and security. The Module System (Project Jigsaw) enabled modular application development, while JShell provided an interactive environment for experimenting with code. Additionally, improvements to the Process API and the introduction of an HTTP/2 Client API enhanced native process management and supported modern web protocols. Multi-Resolution Images API improved image handling, while Unified JVM Logging streamlined logging configuration. Compact Strings optimized memory usage, and interface private methods enabled better code organization. Lastly, enhancements to the Stream API and CompletableFuture API improved asynchronous programming capabilities. These features collectively propelled Java 9 forward in meeting the evolving needs of Java developers.
 
 ## Documentation

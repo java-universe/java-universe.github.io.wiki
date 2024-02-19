@@ -1,0 +1,1 @@
+Bar page is also cool!

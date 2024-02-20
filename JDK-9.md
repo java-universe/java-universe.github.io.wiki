@@ -10,6 +10,50 @@ Java 9 introduced several key features aimed at enhancing developer productivity
 # Features
 
 ## 102: [Process API Updates](https://openjdk.org/jeps/102)
+
+Java 9 introduced several changes to the Process API, aimed at improving control over native processes and enhancing the interaction between Java applications and the operating system.
+
+https://github.com/java-universe/java-feature-demo/blob/main/java-feature-demo-jdk9/src/test/java/com/github/java_universe/feature_demo/ProcessApiTest.java
+
+### New java.lang.Process methods
+
+> Get process id.
+
+```
+@Test
+public void shouldReturnProcessId() throws IOException {
+    boolean windows = System.getProperty("os.name").toLowerCase().contains("windows");
+    Process process;
+
+    if (windows) {
+        process = new ProcessBuilder().command("cmd", "/c", "echo test").start();
+    } else {
+        process = new ProcessBuilder().command("bash", "-c", "echo $$").start();
+    }
+
+    long pid = process.pid();
+
+    byte[] bytes = new byte[16];
+    int readByteCount = process.getInputStream().read(bytes);
+    String processOutput = new String(bytes, 0, readByteCount);
+
+    if (windows) {
+        assertThat(pid).isPositive();
+        assertThat(processOutput).isEqualTo("test\r\n");
+    } else {
+        assertThat(pid).isPositive();
+        assertThat(pid).isEqualTo(Long.parseLong(processOutput.trim()));
+    }
+
+    process.destroy();
+}
+```
+
+
+### New java.lang.ProcessHandle class
+
+Represents a native process and provides methods to access information about it, such as its PID (Process ID), parent process, and child processes. This class aims to replace the `java.lang.Process` class's limited functionality.
+
 ## 110: [HTTP 2 Client](https://openjdk.org/jeps/110)
 ## 143: [Improve Contended Locking](https://openjdk.org/jeps/143)
 ## 158: [Unified JVM Logging](https://openjdk.org/jeps/158)
